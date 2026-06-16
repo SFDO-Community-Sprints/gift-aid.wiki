@@ -20,9 +20,10 @@ Reports & Custom Report Types:
 
 Full Name               | Team Role     | Github Username                                    | Working Group? 
 ------------            | ------------- | -------------                                      |-------------   
-Jose Carlos De Oliviera | Group Leader  | [fakeusername](https://github.com/fakeusername)    | London June 2026 OSC Sprint
-Alison Phillip          | Contributor   |                                                    | London June 2026 OSC Sprint
+Jose Carlos De Oliviera | Group Leader  |                                                    | London June 2026 OSC Sprint
+Alison Phillip          | Contributor   | [MrsPea](https://github.com/MrsPea)                | London June 2026 OSC Sprint
 Michael Skinner         | Contributor   |                                                    | London June 2026 OSC Sprint
+Sara Amber              | Contributor   |                                                    | London June 2026 OSC Sprint
 
 ## Future Contributions 
  - Testing & bug fixing
