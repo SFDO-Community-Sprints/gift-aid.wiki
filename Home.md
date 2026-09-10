@@ -36,11 +36,13 @@ Building an agnostic package adds complexity to the data model and background pr
 - Batch processes to generate those "Gift Aid Donation" records retrospectively when a donor with previous donations declares Gift Aid.
 All achievable, but probably better delivered as separate packages.
  
-# Behind the scenes
+# How It Works
  
 ## In short
  
 When a donation or recurring donation is saved with Gift Aid ticked, or a supporter submits the public web form, the package creates a **Gift Aid Declaration** on the related Contact — but only if that Contact doesn't already have an active one. The declaration's Start Date defaults to four tax years back (the most HMRC allows) and stays open until an End Date is entered. When the charity is ready to claim, a report pulls every eligible, unclaimed donation whose Close Date falls both inside the claim period and inside the donor's declaration window; that report is exported as a CSV for the HMRC Gateway, and the donations are then stamped as claimed so they don't appear next time.
+
+Auxiliary reports helps data cleaning and prompting for broadcasting Gift Aid Drive, such as "Eligible but not declared", or "Declared but not eligible". Staff can use these reports to mass email Donors asking/confirming eligibility for the former and closing Gift Aid Declarations for the latter.
  
 ## In detail
  
