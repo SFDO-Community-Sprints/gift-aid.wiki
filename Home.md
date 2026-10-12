@@ -129,7 +129,7 @@ A GAD can cover a specific donations, 4 years of past donations and/or future do
 
 <details>
 <summary>Claiming on ended GAD</summary>
-_{draft} A donor might end their GAD due to change of address, without having the new address the charity won't be able to provide these details in the claim form. To check whether donations under the ended GAD are still eligible as the address was known at the time_ 
+_{draft} A donor might end their GAD due to change of address, or any other reason. Donations that happened under that GAD are still claimable. Similarly, an active GAD can become Void, and only linked donations should become ineligible and not all. For these reasons, Donations are linked to individual GADs_ 
 </details>
 
 # Installation Steps
