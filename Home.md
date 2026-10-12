@@ -5,6 +5,8 @@
 Gift Aid is a UK tax scheme that helps charities by allowing them to claim an extra 25% on each donation back from the government when the donor is a UK taxpayer — a £10 gift becomes £12.50 for the charity, at no extra cost to the donor. Charities file claims with HMRC (the UK tax authority) to collect it.
  
 A Gift Aid Declaration can come from a donation — usually ticking a box confirming Gift Aid eligibility — or from any other means such as a form, a text message, a phone call or a conversation, as long as the charity can provide an auditable record for HMRC.
+
+Official Guidelines: [HMRC Detailed tax guidance for charities | Chapter 3: Gift Aid](https://www.gov.uk/government/publications/charities-detailed-guidance-notes/chapter-3-gift-aid)
  
 ## Aim of this Project
  
