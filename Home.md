@@ -40,13 +40,9 @@ All achievable, but probably better delivered as separate packages.
  
 # How It Works
  
-## In short
- 
 When a donation or recurring donation is saved with Gift Aid ticked, or a supporter submits the public web form, the package creates a **Gift Aid Declaration** on the related Contact — but only if that Contact doesn't already have an active one. The declaration's Start Date defaults to four tax years back (the most HMRC allows) and stays open until an End Date is entered. When the charity is ready to claim, a report pulls every eligible, unclaimed donation whose Close Date falls both inside the claim period and inside the donor's declaration window; that report is exported as a CSV for the HMRC Gateway, and the donations are then stamped as claimed so they don't appear next time.
 
 Auxiliary reports helps data cleaning and prompting for broadcasting Gift Aid Drive, such as "Eligible but not declared", or "Declared but not eligible". Staff can use these reports to mass email Donors asking/confirming eligibility for the former and closing Gift Aid Declarations for the latter.
- 
-## In detail
  
 The rest of this section walks through each step in the order it happens.
  
@@ -110,7 +106,7 @@ flowchart TD
     A[Donation with GA ticked] --> D[Declaration Creation subflow]
     B[Recurring Donation with GA ticked] --> D
     C[Public web form] --> D
-    D -->|active declaration exists| E[Do nothing]
+    D -->|active declaration exists| E[*Update Last Declaration Date*]
     D -->|none active| F[Create Gift Aid Declaration<br/>Start = 4 tax years back]
     F --> G[Contact roll-ups:<br/>GA Start / End / Status]
     H[Opportunity<br/>Is GA Eligible?] --> I[Claim report<br/>Close Date in period<br/>and within declaration window]
@@ -119,6 +115,18 @@ flowchart TD
     J --> K[Stamp Claimed + Claimed Date]
 ```
  
+# HRMC FAQs
+<details>
+<summary>Gift Aid Declaration from Couples/Joint Accounts</summary>
+A Donation is eligible as long as one of the account holders is GA eligible and there is no evidence the donation has been given by the non-eligible other half. If both are eligible, the donation is eligible.
+Ref. Chapter 3.32 Donations from joint bank accounts
+</details>
+
+<details>
+<summary>Gift Aid Declaration covering period</summary>
+A GAD can cover a specific donations, all past donations and/or future donations. The description text in the declaration checkbox must specified the type of declaration to be made. The charity needs to provide evidence linking each donation to a GAD.
+</details>
+
 # Installation Steps
  
 ## Package Installation Link
