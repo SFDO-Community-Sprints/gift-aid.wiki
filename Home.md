@@ -124,7 +124,7 @@ Ref. Chapter 3.32 Donations from joint bank accounts
 
 <details>
 <summary>Gift Aid Declaration covering period</summary>
-A GAD can cover a specific donations, all past donations and/or future donations. The description text in the declaration checkbox must specified the type of declaration to be made. The charity needs to provide evidence linking each donation to a GAD.
+A GAD can cover a specific donations, 4 years of past donations and/or future donations. The description text in the declaration checkbox must specified the type of declaration to be made. The charity needs to provide evidence linking each donation to a GAD.
 </details>
 
 # Installation Steps
