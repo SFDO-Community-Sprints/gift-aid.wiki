@@ -127,6 +127,11 @@ Ref. Chapter 3.32 Donations from joint bank accounts
 A GAD can cover a specific donations, 4 years of past donations and/or future donations. The description text in the declaration checkbox must specified the type of declaration to be made. The charity needs to provide evidence linking each donation to a GAD.
 </details>
 
+<details>
+<summary>Claiming on ended GAD</summary>
+_{draft} A donor might end their GAD due to change of address, without having the new address the charity won't be able to provide these details in the claim form. To check whether donations under the ended GAD are still eligible as the address was known at the time_ 
+</details>
+
 # Installation Steps
  
 ## Package Installation Link
