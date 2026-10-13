@@ -132,6 +132,11 @@ A GAD can cover a specific donations, 4 years of past donations and/or future do
 _{draft} A donor might end their GAD due to change of address, or any other reason. Donations that happened under that GAD are still claimable. Similarly, an active GAD can become Void, and only linked donations should become ineligible and not all. For these reasons, Donations are linked to individual GADs_ 
 </details>
 
+<details>
+<summary>Is GAD still valid when RLS (Returned post with "not known at this address" or "gone away")</summary>
+_{open question}_
+</details>
+
 # Installation Steps
  
 ## Package Installation Link
