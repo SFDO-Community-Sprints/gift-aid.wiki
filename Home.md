@@ -115,7 +115,7 @@ flowchart TD
     J --> K[Stamp Claimed + Claimed Date]
 ```
  
-# HRMC FAQs
+# HMRC FAQs
 <details>
 <summary>Gift Aid Declaration from Couples/Joint Accounts</summary>
 A Donation is eligible as long as one of the account holders is GA eligible and there is no evidence the donation has been given by the non-eligible other half. If both are eligible, the donation is eligible.
