@@ -137,6 +137,51 @@ _{draft} A donor might end their GAD due to change of address, or any other reas
 _{open question}_
 </details>
 
+# ADR - Architectural Decision Records 
+
+<details>
+<summary>ADR-001 — Store Name and Address on the Gift Aid Declaration</summary>
+
+**Status:** Accepted, Oct 2026
+
+**Context:** HMRC requires the donor's name and address as they were when the declaration was made. The Contact record only holds the current values, which change over time (name changes, house moves, address removed when post is returned).
+
+**Decision:** The Gift Aid Declaration stores the declared Name and Address at the time of the declaration, copied from the source (donation, web form or manual entry).
+
+**Consequences:** The declaration stays a valid audit record on its own, even if the Contact's name changes or the current address is no longer available. The fields duplicate Contact data by design and are not kept in sync.
+
+Related: #13
+</details>
+
+<details>
+<summary>ADR-002 — Opportunity is the Gift Aid Donation record</summary>
+
+**Context:** Claimable donations could be tracked on a separate custom object, on a mirrored Opportunity with its own Record Type, or on the donation Opportunity itself.
+
+**Decision:** All Gift Aid fields live on the Opportunity. No separate record is created.
+
+**Consequences:** No duplicated records or sync batches, and claims work with standard reports. The package is tied to the NPSP Opportunity model; other donation objects (Payments, NPC Gift Transactions) will need a separate, decoupled package.
+
+Related: #16, #20
+</details>
+
+<details>
+<summary>ADR-003 — Ensure each Opportunity is covered by a Gift Aid Declaration's window</summary>
+
+**Context:** Some Gift Aid Declarations (GAD) might have different Start/End Date (eg. inactive GADs, started later than 4 years back), and some contacts might have multiple ended-GAD and one active. Finding which Donations falls under those GAD's date windows requires a manual work by the subscriber, and then an extra step to manually include them in the list of Gift Aid Donations to claim as they won't appear automatically in the report.
+
+**Decision:** A lookup on the Opportunity points to the Gift Aid Declaration whose Start/End dates cover its Close Date. Only linked Opportunities can be claimed. Matching is done by one Apex class, run from triggers (immediate) or from a batch before the claim, selected by a Custom Metadata setting (Immediate / Batch / Off).
+
+**Consequences:** Ended declarations and gaps are handled automatically, and each claimed donation has an auditable link to its declaration. Creating a declaration can update many Opportunities at once, which is why the batch mode exists. Contact Start/End roll-ups are deprecated.
+
+Related: #13, #15, #17, #20
+</details>
+
+<details>
+<summary>ADR-004 Deprecate Contact's roll-ups to store GAD's Start/End Date</summary>
+Filtering claims on the Contact's dates fails in two cases: 
+</details>
+
 # Installation Steps
  
 ## Package Installation Link
