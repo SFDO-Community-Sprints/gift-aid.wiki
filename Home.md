@@ -145,6 +145,7 @@ _{open question}_
 **Status:** Accepted, Oct 2026
 
 **Context:** HMRC requires the donor's name and address as they were when the declaration was made. The Contact record only holds the current values, which change over time (name changes, house moves, address removed when post is returned).
+Reading the name and address from the Contact at claim time implies looking them up in NPSP address history when the current address is not available.
 
 **Decision:** The Gift Aid Declaration stores the declared Name and Address at the time of the declaration, copied from the source (donation, web form or manual entry).
 
