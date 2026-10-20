@@ -46,7 +46,7 @@ Auxiliary reports helps data cleaning and prompting for broadcasting Gift Aid Dr
  
 # Data Model
 Check the Gift Aid data model from here:
-https://github.com/SFDO-Community-Sprints/gift-aid/blob/main/Gift%20Aid%20Data%20Model%20%26%20Process%20Flow.html
+https://github.com/SFDO-Community-Sprints/gift-aid/issues/29#issuecomment-6290091996
 
 
 The rest of this section walks through each step in the order it happens.
