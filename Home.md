@@ -128,7 +128,7 @@ Only up to the point of the address is unknown (Address Gone Away Date), any fut
 
 <details>
 <summary>Re-opening an ended Declaration after a Wrong/Gone Away Address becomes available</summary>
-A Gift Aid Claim Period ends as soon as the address changes to unknown, but once the new address is received, should a new Period be created? or the same ended period automatically reopened (only when ended due to address)? Should the subscriber have a configuration place to control this automated actions?
+A Gift Aid Claim Period ends as soon as the address changes to unknown, but once the new address is received, should a new Period be created? or the same ended period automatically reopened (only when ended due to address)? Should the subscriber have a configuration place to control this automated actions? What happens if the new Address is a non-UK address?
 </details>
  
 # HMRC FAQs
