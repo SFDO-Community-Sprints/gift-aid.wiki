@@ -119,6 +119,17 @@ flowchart TD
     I --> J[CSV to HMRC Gateway]
     J --> K[Stamp Claimed + Claimed Date]
 ```
+
+# HMRC Open Questions
+<details>
+<summary>Is GAD still valid when RLS (Returned post with "not known at this address" or "gone away")</summary>
+Only up to the point of the address is unknown (Address Gone Away Date), any future donations won't be claimable until a new address is received
+</details>
+
+<details>
+<summary>Re-opening an ended Declaration after a Wrong/Gone Away Address becomes available</summary>
+A Gift Aid Claim Period ends as soon as the address changes to unknown, but once the new address is received, should a new Period be created? or the same ended period automatically reopened (only when ended due to address)? Should the subscriber have a configuration place to control this automated actions?
+</details>
  
 # HMRC FAQs
 <details>
@@ -135,11 +146,6 @@ A GAD can cover a specific donations, 4 years of past donations and/or future do
 <details>
 <summary>Claiming on ended GAD</summary>
 _{draft} A donor might end their GAD due to change of address, or any other reason. Donations that happened under that GAD are still claimable. Similarly, an active GAD can become Void, and only linked donations should become ineligible and not all. For these reasons, Donations are linked to individual GADs_ 
-</details>
-
-<details>
-<summary>Is GAD still valid when RLS (Returned post with "not known at this address" or "gone away")</summary>
-_{open question}_
 </details>
 
 # ADR - Architectural Decision Records 
