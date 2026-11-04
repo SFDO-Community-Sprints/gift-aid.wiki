@@ -1,3 +1,4 @@
+# Past Sprints
 | Sprint             | Recap                                                                                               | Outcome |
 |---                 |---                                                                                                  |---|
 | Jun 2026 London    | [Recap](https://sfdo-community-sprints.github.io/docs/sprints/2026/2026-06-1516-Sprint/#3--gift-aid)                                                                                      | Project kick-off: POC data model, web form, flows, HMRC reports |
@@ -5,7 +6,7 @@
 
 ***
 
-# Sprint - London June 2026: 
+# Kick-Off (Sprint - London June 2026)
 ## Project Team & Accomplishments
 Data Model:
  - Gift Aid Declaration object
