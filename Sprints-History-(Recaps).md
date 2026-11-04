@@ -1,3 +1,10 @@
+| Sprint             | Recap                                                                                               | Outcome |
+|---                 |---                                                                                                  |---|
+| Jun 2026 London    | [Recap](https://sfdo-community-sprints.github.io/docs/sprints/2026/2026-06-1516-Sprint/#3--gift-aid)                                                                                      | Project kick-off: POC data model, web form, flows, HMRC reports |
+| Oct 2026 Amsterdam | [Recap](https://sfdo-community-sprints.github.io/docs/sprints/2026/2026-10-1920-Sprint/#2-gift-aid) | Data model redesign, claim object, automations |
+
+***
+
 # Sprint - London June 2026: 
 ## Project Team & Accomplishments
 Data Model:
@@ -20,7 +27,7 @@ Reports & Custom Report Types:
 
 Full Name               | Team Role     | Github Username                                    | Working Group? 
 ------------            | ------------- | -------------                                      |-------------   
-Jose Carlos De Oliviera | Group Leader  |                                                    | London June 2026 OSC Sprint
+Jose Carlos De Oliveira | Group Leader  |                                                    | London June 2026 OSC Sprint
 Alison Phillip          | Contributor   | [MrsPea](https://github.com/MrsPea)                | London June 2026 OSC Sprint
 Michael Skinner         | Contributor   |                                                    | London June 2026 OSC Sprint
 Sara Amber              | Contributor   |                                                    | London June 2026 OSC Sprint
