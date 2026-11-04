@@ -44,12 +44,10 @@ When a donation or recurring donation is saved with Gift Aid ticked, or a suppor
 
 Auxiliary reports helps data cleaning and prompting for broadcasting Gift Aid Drive, such as "Eligible but not declared", or "Declared but not eligible". Staff can use these reports to mass email Donors asking/confirming eligibility for the former and closing Gift Aid Declarations for the latter.
  
-# Data Model
-Check the Gift Aid data model from here:
-https://github.com/SFDO-Community-Sprints/gift-aid/issues/29#issuecomment-6290091996
+# Data Model 
+[Schema (ERD) and Process Flow](https://github.com/SFDO-Community-Sprints/gift-aid/issues/29#issuecomment-6290091996)
 
-
-The rest of this section walks through each step in the order it happens.
+# Process Flow
  
 ## 1. A declaration is captured
  
@@ -213,11 +211,14 @@ The package is delivered as an **unlocked package (2GP)** so it can be upgraded 
  
 ## Objects
  
-| Object | Purpose |
-| --- | --- |
-| Gift Aid Declaration (custom) | Child of Contact (Master-Detail; Lookup if Person Accounts). Stores each declaration with its period of validity and source. |
-| Contact | Donor-level Gift Aid status and rolled-up declaration dates. |
-| Opportunity | Donation-level Gift Aid flags, eligible amount and claim tracking. |
+| Object                          | Purpose                                                                                                  |
+| ---                             | ---                                                                                                      | 
+| Contact                         | Donor-level Gift Aid status ~and rolled-up declaration dates~ (moved to GA Coverage Period).             |                               
+| Opportunity                     | Donation-level Gift Aid flags, eligible amount and claim tracking.                                       |
+| Recurring Donations             | When used by NPSP, Parent object of Opp Instalments.                                                     |
+| ~Gift Aid Declaration (custom)~ | (DEPRECATED) Folded into Contact Object as fields. ~Child of Contact (Master-Detail; Lookup if Person Accounts). Stores each declaration with its period of validity and source.~| 
+| GiftAidCoveragePeriod__c        | Holds the declarations' eligibility timeline.                                                            |
+| GiftAidClaim__c                 | Represents the claim submitted to HMRC with the list of donations as children Opps                       |
  
 ## Fields
  
@@ -229,18 +230,24 @@ The package is delivered as an **unlocked package (2GP)** so it can be upgraded 
 | Is Active | Checkbox | TRUE when Start Date ≤ today and End Date is blank or ≥ today. Set by a record-triggered flow (create/update) and a nightly scheduled flow. |
 | Declaration Date | Date | Date the declaration was made. Defaults to the Opportunity Close Date when created from a donation. |
 | Start Date | Date | Editable. Defaults to 4 tax years before the Declaration Date (6 April boundary). Override for donor-limited backdates, re-declarations or imports. |
-| End Date | Date | Manually entered when the donor notifies they are no longer eligible or withdraws. |
+| End Date  | Date | Manually entered when the donor notifies they are no longer eligible or withdraws. |
 | Origin / Source | Picklist | Web / Email / Phone / Paper … |
 | Link to Origin / Source | URL | Optional: link to an SF record (e.g. Opportunity) or an external link. |
 | Declared Name / Declared Address | Text | Multiple fields — TBC how to populate automatically from donation import (may need extra Opportunity fields or a staging object). |
  
 ### Contact (or Person Account)
  
-| Field | Data Type | Notes / Automation |
-| --- | --- | --- |
-| Gift Aid Status | Formula (Text) | Eligible / Ineligible / Unknown. Admin-customisable. |
-| Gift Aid Start Date | Roll-Up | From child declarations. |
-| Gift Aid End Date | Roll-Up | From child declarations. |
+| Field                           | Data Type | Notes / Automation |
+| ---                             | ---       | ---                                                        |   
+| Gift_Aid_Cancellation_Date__c   | Date      | Date this Contact becomes not eligible.                    |
+| Gift_Aid_Cancellation_Reason__c | Picklist  | Holds predefined values for becoming not eligible          |
+| GiftAidClaimableAddress__c      | Text      | Current or previous Postal Address if current is unknown   |
+| GiftAidLastConfirmationDate__c  | Date      | Last declaration Date. To monitor eligibility every 2 years|
+| NumberOfActiveGiftAidClaimPeriods__c | RollUp | {...}                                                    |
+| NumberOfEndedGiftAidClaimPeriods__c  | RollUp | {...}                                                    |
+| Gift Aid Status | Formula (Text) | Eligible / Ineligible / Unknown. Admin-customisable.                  |
+| ~Gift Aid Start Date~ | ~Roll-Up~ | ~From child declarations.~ |
+| ~Gift Aid End Date~ | ~Roll-Up~ | ~From child declarations.~ |
  
 ### Opportunity
  
