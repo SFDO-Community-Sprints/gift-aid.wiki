@@ -212,16 +212,17 @@ The package is delivered as an **unlocked package (2GP)** so it can be upgraded 
 # Dependencies (List of Components)
  
 ## Objects
- 
-| Object                          | Purpose                                                                                                  |
-| ---                             | ---                                                                                                      | 
-| Contact                         | Donor-level Gift Aid status ~and rolled-up declaration dates~ (moved to GA Coverage Period).             |                               
-| Opportunity                     | Donation-level Gift Aid flags, eligible amount and claim tracking.                                       |
-| Recurring Donations             | When used by NPSP, Parent object of Opp Instalments.                                                     |
-| ~Gift Aid Declaration (custom)~ | (DEPRECATED) Folded into Contact Object as fields. ~Child of Contact (Master-Detail; Lookup if Person Accounts). Stores each declaration with its period of validity and source.~| 
-| GiftAidCoveragePeriod__c        | Holds the declarations' eligibility timeline.                                                            |
-| GiftAidClaim__c                 | Represents the claim submitted to HMRC with the list of donations as children Opps                       |
- 
+
+| Object                     | Purpose                                                                      |
+| -------------------------- | ---------------------------------------------------------------------------- |
+| Contact                    | Donor-level Gift Aid status, cancellation and claimable address.             |
+| Opportunity                | Donation-level Gift Aid flags, eligibility, coverage period and claim links. |
+| Recurring Donations        | When used by NPSP, parent object of Opportunity instalments.                 |
+| GiftAidCoveragePeriod__c   | Holds the declarations' eligibility timeline. Replaces Gift Aid Declaration. |
+| GiftAidClaim__c            | The claim submitted to HMRC. Linked Opportunities are its donations.         |
+| GACP_Custom_Settings__mdt  | Custom Metadata Type. Package configuration (see Configuration).             |
+| Gift_Aid_Bypass_Setting__c | Hierarchy Custom Setting. Bypasses automation per org, profile or user.      |
+
 ## Fields
  
 ### ~Gift Aid Declaration~
@@ -239,36 +240,36 @@ To be deprecated - replaced by GiftAidCoveragePeriod__c and tentative GiftAidDec
 | Declared Name / Declared Address | Text | Multiple fields — TBC how to populate automatically from donation import (may need extra Opportunity fields or a staging object). |
  
 ### Contact (or Person Account)
- 
-| Field                           | Data Type          | Notes / Automation                                                |
-| ---                             | ---                | ---                                                               |   
-| Active_GACP__c                  | Formula (Checkbox) | Returns true when number of Active Periods > 0 (handy for reports)|
-| Gift_Aid_Cancellation_Date__c   | Date               | Date this Contact becomes not eligible.                           |
-| Gift_Aid_Cancellation_Reason__c | Picklist           | Holds predefined values for becoming not eligible                 |
-| GiftAidClaimableAddress__c      | Text               | Current or previous Postal Address if current is unknown          |
-| GiftAidLastConfirmationDate__c  | Date               | Last declaration Date. To monitor eligibility every 2 years       |
-| NumberOfActiveGiftAidClaimPeriods__c | RollUp        | {...}                                                             |
-| NumberOfEndedGiftAidClaimPeriods__c  | RollUp        | {...}                                                             |
-| Gift Aid Status | Formula (Text) | Eligible / Ineligible / Unknown. Admin-customisable.                                  |
-| ~Gift Aid Start Date~           | ~Roll-Up~          | ~From child declarations.~                                        |
-| ~Gift Aid End Date~             | ~Roll-Up~          | ~From child declarations.~                                        |
+
+| Field                                | Data Type          | Notes / Automation                                                                              |
+| ------------------------------------ | ------------------ | ----------------------------------------------------------------------------------------------- |
+| Active_GACP__c                       | Formula (Checkbox) | TRUE when NumberOfActiveGiftAidClaimPeriods__c > 0. Handy for reports.                          |
+| AddressGoneAwayDate__c               | Date               | Date the charity learnt the donor no longer lives at the address. Set and cleared by flows.     |
+| Gift_Aid_Cancellation_Date__c        | Date               | Date this Contact stops being eligible.                                                         |
+| Gift_Aid_Cancellation_Reason__c      | Picklist           | Deceased / Non Tax Payer / Retired / Unknown/Other.                                             |
+| GiftAidClaimableAddress__c           | Text Area          | Current postal address, or last known address if current is empty. Used in claims.              |
+| GiftAidLastConfirmationDate__c       | Date               | Last declaration or confirmation date. HMRC recommends re-confirming every 2 years.             |
+| Gift_Aid_Status__c                   | Formula (Text)     | Active / Former / Cancelled, from Coverage Periods and Cancellation fields. Admin-customisable. |
+| NumberOfActiveGiftAidClaimPeriods__c | Roll-Up Summary    | COUNT of Coverage Periods with no End Date.                                                     |
+| NumberOfEndedGiftAidClaimPeriods__c  | Roll-Up Summary    | COUNT of Coverage Periods with an End Date.                                                     |
  
 ### Opportunity
 
-| Field                         | Data Type              | Notes / Automation                                                               |
-| ---                           | ---                    | ----                                                                             |
-| npsp__Primary_Contact__c      | Lookup                 | Standard NPSP field.                                                             |
-| CloseDate                     | Date                   | Standard field.                                                                  |
-| Amount                        | Currency               | Standard field.                                                                  |
-| Gift_Aid_Declared__c          | Checkbox               | Donor ticked Gift Aid on this gift. Triggers the Gift Aid process.               |
-| GiftAidCoveragePeriod__c      | Lookup | The GA Coverage Period whose dates contain CloseDate. Set by automation. No link = not claimable.|
-| GiftAidClaim__c               | Lookup    | The GA Claim this gift was exported in. Set when the claim is built; blank = not yet claimed. |
-| Gift_Aid_Claimed_Amount__c| Currency| Amount submitted to HMRC for this gift. Defaults to Amount; lower when only part of the gift is eligible.|
-| Gift_Aid_Claimed_Date__c      | Date                   | Stamped from the Claim's Submitted On once sent to HMRC.                         |
-| ~Gift_Aid_Exclusion__c~| Picklist| ~Why the gift is kept out of every claim (CAF/Payroll, limited company, fundraising, test, grant…). Filtered out at export.~  |
-| Gift_Aid_Claimed_By__c      | Text| If non-blank, the claim is handled elsewhere (e.g. an agent) and the gift is excluded from the export.|
-| ~~Is_Gift_Aid_Eligible__c~~| ~~Formula (Checkbox)~~ | ~~Admin-editable eligibility formula (default IsWon).~~ Replaced by the period link plus Gift_Aid_Exclusion__c.|
-| ~~Gift_Aid_Claimed__c~~| ~~Checkbox~~| ~~Populated when the GA claim is submitted to HMRC.~~ Rescinded; Gift_Aid_Claimed_Date__c covers it.|
+| Field                      | Data Type | Notes / Automation                                                                             |
+| -------------------------- | --------- | ---------------------------------------------------------------------------------------------- |
+| npsp__Primary_Contact__c   | Lookup    | Standard NPSP field.                                                                           |
+| CloseDate                  | Date      | Standard field.                                                                                |
+| Amount                     | Currency  | Standard field.                                                                                |
+| Gift_Aid_Declared__c       | Checkbox  | Donor ticked Gift Aid on this gift. Triggers the Gift Aid process.                             |
+| isGiftAidEligible__c       | Checkbox  | Donation-level eligibility. Set by flow Opportunity_BeforeSave_Gift_Aid_Eligibilty.            |
+| Payment_Method__c          | Picklist  | Cash / Bank Transfer / Cheque. Read by the eligibility flow.                                   |
+| GiftAidCoveragePeriod__c   | Lookup    | The Coverage Period whose dates contain CloseDate. Set by automation. No link = not claimable. |
+| GiftAidClaim__c            | Lookup    | The Claim this gift was exported in. Set when the claim is built. Blank = not yet claimed.     |
+| Gift_Aid_Claimed_Amount__c | Currency  | Amount submitted to HMRC. Defaults to Amount. Lower when only part of the gift is eligible.    |
+| Gift_Aid_Claimed_Date__c   | Date      | Stamped from the Claim's Submitted On once sent to HMRC.                                       |
+| Adjusted_in_Claim__c       | Lookup    | The Claim in which this gift was adjusted.                                                     |
+| Adjustment_Reason__c       | Picklist  | Why the gift was adjusted. Values are placeholders (TBC).                                      |
+| Tax__c                     | Currency  | Label: Tax Over-Claimed. Tax over-claimed on this gift.                                        |
  
 ### Gift Aid Coverage Period (GiftAidCoveragePeriod__c)
 Replaces the Gift Aid Declaration Object
@@ -303,6 +304,31 @@ Replaces the Gift Aid Declaration Object
 | AdjustmentExplanation__c   | Long Text Area(20000) | Explanation HMRC asks for when Box 2 is filled. HMRC form allows 350 characters; keep within that.
 | SubmittedOn__c             | Date                  | Date the schedule was sent to HMRC. Stamped to Gift_Aid_Claimed_Date__c on linked Opportunities.
 | HMRCSubmissionReference__c | Text(50)              | Reference from the HMRC acknowledgment page.
+
+## Configuration
+
+| Component                  | Type                     | Field / Record                 | Notes                                                                    |
+| -------------------------- | ------------------------ | ------------------------------ | ------------------------------------------------------------------------ |
+| GACP_Custom_Settings__mdt  | Custom Metadata Type     | Start_Date_Calculation_Rule__c | Tax Years / Rolling 4 Years. Sets how far back a Coverage Period starts. |
+| GACP_Custom_Settings__mdt  | Custom Metadata Record   | Start_Date                     | Default record read by the Coverage Period flows.                        |
+| Gift_Aid_Bypass_Setting__c | Hierarchy Custom Setting | Bypass_All__c                  | Bypasses all Gift Aid triggers, flows and validation rules.              |
+| Gift_Aid_Bypass_Setting__c | Hierarchy Custom Setting | Bypass_Flows__c                | Bypasses Gift Aid record-triggered flows.                                |
+| Gift_Aid_Bypass_Setting__c | Hierarchy Custom Setting | Bypass_Triggers__c             | Bypasses Gift Aid Apex triggers.                                         |
+| Gift_Aid_Bypass_Setting__c | Hierarchy Custom Setting | Bypass_Validation_Rules__c     | Bypasses validation rules that read this setting.                        |
+
+## Removed in the Amsterdam Sprint (Oct 2026)
+
+| Component                                                           | Replaced by                           |
+| ------------------------------------------------------------------- | ------------------------------------- |
+| Gift_Aid_Declaration__c (object, tab, layout, record page, 3 flows) | GiftAidCoveragePeriod__c              |
+| Contact.Gift_Aid_Start_Date__c                                      | GiftAidCoveragePeriod__c.StartDate__c |
+| Contact.Gift_Aid_End_Date__c                                        | GiftAidCoveragePeriod__c.EndDate__c   |
+| Contact.Gift_Aid_Eligibility__c                                     | —                                     |
+| Opportunity.Is_Gift_Aid_Eligible__c                                 | Opportunity.isGiftAidEligible__c      |
+| Opportunity.Gift_Aid_Claimed__c                                     | Opportunity.Gift_Aid_Claimed_Date__c  |
+| Opportunity.Gift_Aid_Exclusion__c                                   | —                                     |
+| Opportunity.GiftAidClaimed_Formula__c                               | Opportunity.GiftAidClaim__c           |
+| GiftAidClaim__c.EarliestGiftDate__c                                 | GiftAidClaim__c.ClaimStartDate__c     |
 
 ### Automation
 
