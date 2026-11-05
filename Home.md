@@ -249,42 +249,87 @@ To be deprecated - replaced by GiftAidCoveragePeriod__c and tentative GiftAidDec
 | NumberOfActiveGiftAidClaimPeriods__c | RollUp        | {...}                                                             |
 | NumberOfEndedGiftAidClaimPeriods__c  | RollUp        | {...}                                                             |
 | Gift Aid Status | Formula (Text) | Eligible / Ineligible / Unknown. Admin-customisable.                                  |
-| ~Gift Aid Start Date~           | ~Roll-Up~          | ~From child declarations.~ |
-| ~Gift Aid End Date~             | ~Roll-Up~          | ~From child declarations.~ |
+| ~Gift Aid Start Date~           | ~Roll-Up~          | ~From child declarations.~                                        |
+| ~Gift Aid End Date~             | ~Roll-Up~          | ~From child declarations.~                                        |
  
 ### Opportunity
 
-| Field                         | Data Type              | Notes / Automation                                                                                          |
-| --- | --- | ------------------------------------------------------------------------------------------------------------------------------- |
-| npsp__Primary_Contact__c      | Lookup                 | Standard NPSP field.                                                                                                            |
-| CloseDate                     | Date                   | Standard field.                                                                                                                 |
-| Amount                        | Currency               | Standard field.                                                                                                                 |
-| Gift_Aid_Declared__c          | Checkbox               | Donor ticked Gift Aid on this gift. Triggers the Gift Aid process.                                                              |
-| GiftAidCoveragePeriod__c      | Lookup                 | The GA Coverage Period whose dates contain CloseDate. Set by automation. No link = not claimable.                               |
-| GiftAidClaim__c               | Lookup                 | The GA Claim this gift was exported in. Set when the claim is built; blank = not yet claimed.                                   |
-| Gift_Aid_Claimed_Amount__c    | Currency               | Amount submitted to HMRC for this gift. Defaults to Amount; lower when only part of the gift is eligible.                       |
-| Gift_Aid_Claimed_Date__c      | Date                   | Stamped from the Claim's Submitted On once sent to HMRC.                                                                        |
-| Gift_Aid_Exclusion__c         | Picklist               | Why the gift is kept out of every claim (CAF/Payroll, limited company, fundraising, test, grant…). Filtered out at export.      |
-| Gift_Aid_Claimed_By__c        | Text                   | If non-blank, the claim is handled elsewhere (e.g. an agent) and the gift is excluded from the export.                           |
-| ~~Is_Gift_Aid_Eligible__c~~   | ~~Formula (Checkbox)~~ | ~~Admin-editable eligibility formula (default IsWon).~~ Replaced by the period link plus Gift_Aid_Exclusion__c.                 |
-| ~~Gift_Aid_Claimed__c~~       | ~~Checkbox~~           | ~~Populated when the GA claim is submitted to HMRC.~~ Rescinded; Gift_Aid_Claimed_Date__c covers it.                            |
+| Field                         | Data Type              | Notes / Automation                                                               |
+| ---                           | ---                    | ----                                                                             |
+| npsp__Primary_Contact__c      | Lookup                 | Standard NPSP field.                                                             |
+| CloseDate                     | Date                   | Standard field.                                                                  |
+| Amount                        | Currency               | Standard field.                                                                  |
+| Gift_Aid_Declared__c          | Checkbox               | Donor ticked Gift Aid on this gift. Triggers the Gift Aid process.               |
+| GiftAidCoveragePeriod__c      | Lookup | The GA Coverage Period whose dates contain CloseDate. Set by automation. No link = not claimable.|
+| GiftAidClaim__c               | Lookup    | The GA Claim this gift was exported in. Set when the claim is built; blank = not yet claimed. |
+| Gift_Aid_Claimed_Amount__c| Currency| Amount submitted to HMRC for this gift. Defaults to Amount; lower when only part of the gift is eligible.|
+| Gift_Aid_Claimed_Date__c      | Date                   | Stamped from the Claim's Submitted On once sent to HMRC.                         |
+| ~Gift_Aid_Exclusion__c~| Picklist| ~Why the gift is kept out of every claim (CAF/Payroll, limited company, fundraising, test, grant…). Filtered out at export.~  |
+| Gift_Aid_Claimed_By__c      | Text| If non-blank, the claim is handled elsewhere (e.g. an agent) and the gift is excluded from the export.|
+| ~~Is_Gift_Aid_Eligible__c~~| ~~Formula (Checkbox)~~ | ~~Admin-editable eligibility formula (default IsWon).~~ Replaced by the period link plus Gift_Aid_Exclusion__c.|
+| ~~Gift_Aid_Claimed__c~~| ~~Checkbox~~| ~~Populated when the GA claim is submitted to HMRC.~~ Rescinded; Gift_Aid_Claimed_Date__c covers it.|
  
-### GiftAidCoveragePeriod__c
-{...}
+### Gift Aid Coverage Period (GiftAidCoveragePeriod__c)
+Replaces the Gift Aid Declaration Object
+| Field              | Data Type              | Notes / Automation
+| ---                | ---                    | ---
+| Name               | Auto Number            | Coverage Period ID. Display format {...}.
+| Contact__c         | Master-Detail(Contact) | The donor this period belongs to. Drives the Contact roll-ups and sharing.
+| StartDate__c       | Date                   | First day covered. Defaults to 6 April four tax years before DeclarationDate__c when blank.
+| EndDate__c         | Date                   | Last day covered. Blank = open-ended. Set on cancellation or ineligibility.
+| EndReason__c       | Picklist               | Why the period ended. Required when EndDate__c is set. Values {...}.
+| ActiveFormula__c   | Formula (Checkbox)     | StartDate__c <= TODAY() and (EndDate__c blank or >= TODAY()).
+| DeclarationDate__c | Date                   | Date the donor declared (gift Close Date, or today for the web form).
+| Source__c          | Picklist               | Written / Oral / Website.
+| AddressLine1__c    | Text(255)              | declared Address.
+| AddressCity__c     | Text(255)              | As above.
+| AddressPostCode__c | Text(255)              | As above. Goes on the HMRC schedule.
 
-### GiftAidClaim__c
-{...}
+### Gift Aid Claim (GiftAidClaim__c)
 
-## Automation
- 
-| Flow Type | Object | Criteria / Inputs | Actions |
-| --- | --- | --- | --- |
-| Record-Triggered Flow | Opportunity | Gift Aid Declared = true AND GA Claimed By = null | Pass data to the Declaration Creation subflow. |
-| Record-Triggered Flow | Recurring Donation | Gift Aid Declared = true AND GA Claimed By = null | Pass data to the Declaration Creation subflow. |
-| Screen Flow | Experience Cloud | Public declaration form | Pass data to the Declaration Creation subflow. |
-| Auto-launched Flow (Subflow) | N/A | Inputs: Declaration Date, ContactId, Address (optional), Declared Name (optional), Source, Source URL (optional) | Creates a GA Declaration record only if the Contact does not already have an active declaration. |
-| Record-Triggered Flow | Gift Aid Declaration | Create / update | Sets Is Active. |
-| Scheduled Flow | Gift Aid Declaration | Nightly | Recalculates Is Active as End Dates pass. |
+| Field                      | Data Type             | Notes / Automation
+| ---                        | ---                   | ---
+| Name                       | Auto Number           | Gift Aid Claim Name. Display format {...}.
+| Status__c                  | Picklist              | Where the claim is in its life: Draft / Exported / Submitted / Paid {...}. Drives what can still be edited.
+| ClaimStartDate__c          | Date                  | First Donation's Close Date the claim covers.
+| ClaimEndDate__c            | Date                  | Last Donation's Close Date the claim covers.
+| AutoLinkDonations__c       | Checkbox              | When ticked, automation links every claimable Opportunity with Close Date in range and no claim yet, to this record.
+| LineCount__c               | Number(18, 0)         | Number of linked Opportunities. Set by automation. HMRC accepts max 1,000 per schedule.
+| TotalDonationsAmount__c    | Currency(16, 2)       | Sum of Gift_Aid_Claimed_Amount__c across linked Opportunities. Set by automation.
+| ExpectedGiftAid__c         | Currency(16, 2)       | Tax expected back: TotalDonationsAmount__c x 25%. Set by automation (stored, not formula, so it survives rate changes).
+| ~EarliestGiftDate__c~     | ~Date~                | ~Earliest Close Date among linked Opportunities. Goes in HMRC Box 1.~ Overlapped by ClaimStartDate__c
+| OverclaimAdjustment__c     | Currency(16, 2)       | Tax over-claimed in earlier claims, deducted from this one. Goes in HMRC Box 2.
+| AdjustmentExplanation__c   | Long Text Area(20000) | Explanation HMRC asks for when Box 2 is filled. HMRC form allows 350 characters; keep within that.
+| SubmittedOn__c             | Date                  | Date the schedule was sent to HMRC. Stamped to Gift_Aid_Claimed_Date__c on linked Opportunities.
+| HMRCSubmissionReference__c | Text(50)              | Reference from the HMRC acknowledgment page.
+
+### Automation
+
+| Type                         | Name                             | Object               | Notes / Automation
+| ---                          | ---                              | ---                  | ---
+| Record-Triggered Flow        | {...}                            | Opportunity          | Gift Aid Declared = true AND GA Claimed By = null. Passes data to the Declaration Creation subflow.
+| Record-Triggered Flow        | {...}                            | Recurring Donation   | Gift Aid Declared = true AND GA Claimed By = null. Passes data to the Declaration Creation subflow.
+| Record-Triggered Flow        | {...}                            | Gift Aid Declaration | On create / update. Sets Is Active.
+| Apex Trigger Handler (TDTM)  | GiftAidClaim_TDTM                | Gift Aid Claim       | {...} e.g. after insert / update when AutoLinkDonations__c = true. Hands the claim Ids to GiftAidClaimBatchQueueable.
+| Queueable Apex               | GiftAidClaimBatchQueueable       | Gift Aid Claim       | Enqueued by the TDTM handler; starts GiftAidClaimPopulatorBatch outside the trigger context.
+| Batch Apex                   | GiftAidClaimPopulatorBatch       | Gift Aid Claim       | Links claimable Opportunities with Close Date in range to the claim and updates Line Count, Total Donations Amount, Expected Gift Aid, Earliest Gift Date. {...}
+| Apex Service                 | GiftAidClaimService              | Gift Aid Claim       | Claim-level logic used by the batch: totals, status. {...}
+| Apex Service                 | GiftAidOpportunityService        | Opportunity          | Opportunity-level logic used by the batch: eligibility, linking to Claim / Coverage Period. {...}
+| Scheduled Flow               | {...}                            | Gift Aid Declaration | Nightly. Recalculates Is Active as End Dates pass.
+| Auto-launched Flow (Subflow) | {...}                            | N/A                  | Called by the record-triggered flows and the public form. Creates a GA Declaration only if the Contact has no active declaration.
+| Apex Test                    | GiftAidClaim_TDTMTest            | Gift Aid Claim       | Covers the TDTM handler.
+| Apex Test                    | GiftAidClaimPopulatorBatchTest   | Gift Aid Claim       | Covers the batch, queueable and service classes.
+
+Subflow inputs: Declaration Date, ContactId, Source; optional Address, Declared Name, Source URL.
+
+### UI
+
+| Type            | Name                            | Object / Context | Notes
+| ---             | ---                             | ---              | ---
+| Screen Flow     | {...}                           | Experience Cloud | Public declaration form. Passes data to the Declaration Creation subflow.
+| Apex Controller | GiftAidFieldSetController       | {...}            | Serves field-set metadata to the Gift Aid LWC. {...}
+| Apex Test       | GiftAidFieldSetControllerTest   | {...}            | Covers the controller.
+| LWC             | giftAidCard                     | {...}            | {...}
  
 ## Reports & Dashboard
  
