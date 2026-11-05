@@ -223,8 +223,9 @@ The package is delivered as an **unlocked package (2GP)** so it can be upgraded 
  
 ## Fields
  
-### Gift Aid Declaration
- 
+### ~Gift Aid Declaration~
+
+To be deprecated - replaced by GiftAidCoveragePeriod__c and tentative GiftAidDeclarationHistory__c
 | Field | Data Type | Notes / Automation |
 | --- | --- | --- |
 | Donor | Master-Detail | May need to be a Lookup if Person Accounts is used. |
@@ -238,32 +239,42 @@ The package is delivered as an **unlocked package (2GP)** so it can be upgraded 
  
 ### Contact (or Person Account)
  
-| Field                           | Data Type | Notes / Automation |
-| ---                             | ---       | ---                                                        |   
-| Gift_Aid_Cancellation_Date__c   | Date      | Date this Contact becomes not eligible.                    |
-| Gift_Aid_Cancellation_Reason__c | Picklist  | Holds predefined values for becoming not eligible          |
-| GiftAidClaimableAddress__c      | Text      | Current or previous Postal Address if current is unknown   |
-| GiftAidLastConfirmationDate__c  | Date      | Last declaration Date. To monitor eligibility every 2 years|
-| NumberOfActiveGiftAidClaimPeriods__c | RollUp | {...}                                                    |
-| NumberOfEndedGiftAidClaimPeriods__c  | RollUp | {...}                                                    |
-| Gift Aid Status | Formula (Text) | Eligible / Ineligible / Unknown. Admin-customisable.                  |
-| ~Gift Aid Start Date~ | ~Roll-Up~ | ~From child declarations.~ |
-| ~Gift Aid End Date~ | ~Roll-Up~ | ~From child declarations.~ |
+| Field                           | Data Type          | Notes / Automation                                                |
+| ---                             | ---                | ---                                                               |   
+| Active_GACP__c                  | Formula (Checkbox) | Returns true when number of Active Periods > 0 (handy for reports)|
+| Gift_Aid_Cancellation_Date__c   | Date               | Date this Contact becomes not eligible.                           |
+| Gift_Aid_Cancellation_Reason__c | Picklist           | Holds predefined values for becoming not eligible                 |
+| GiftAidClaimableAddress__c      | Text               | Current or previous Postal Address if current is unknown          |
+| GiftAidLastConfirmationDate__c  | Date               | Last declaration Date. To monitor eligibility every 2 years       |
+| NumberOfActiveGiftAidClaimPeriods__c | RollUp        | {...}                                                             |
+| NumberOfEndedGiftAidClaimPeriods__c  | RollUp        | {...}                                                             |
+| Gift Aid Status | Formula (Text) | Eligible / Ineligible / Unknown. Admin-customisable.                                  |
+| ~Gift Aid Start Date~           | ~Roll-Up~          | ~From child declarations.~ |
+| ~Gift Aid End Date~             | ~Roll-Up~          | ~From child declarations.~ |
  
 ### Opportunity
+
+| Field                         | Data Type              | Notes / Automation                                                                                          |
+| --- | --- | ------------------------------------------------------------------------------------------------------------------------------- |
+| npsp__Primary_Contact__c      | Lookup                 | Standard NPSP field.                                                                                                            |
+| CloseDate                     | Date                   | Standard field.                                                                                                                 |
+| Amount                        | Currency               | Standard field.                                                                                                                 |
+| Gift_Aid_Declared__c          | Checkbox               | Donor ticked Gift Aid on this gift. Triggers the Gift Aid process.                                                              |
+| GiftAidCoveragePeriod__c      | Lookup                 | The GA Coverage Period whose dates contain CloseDate. Set by automation. No link = not claimable.                               |
+| GiftAidClaim__c               | Lookup                 | The GA Claim this gift was exported in. Set when the claim is built; blank = not yet claimed.                                   |
+| Gift_Aid_Claimed_Amount__c    | Currency               | Amount submitted to HMRC for this gift. Defaults to Amount; lower when only part of the gift is eligible.                       |
+| Gift_Aid_Claimed_Date__c      | Date                   | Stamped from the Claim's Submitted On once sent to HMRC.                                                                        |
+| Gift_Aid_Exclusion__c         | Picklist               | Why the gift is kept out of every claim (CAF/Payroll, limited company, fundraising, test, grant…). Filtered out at export.      |
+| Gift_Aid_Claimed_By__c        | Text                   | If non-blank, the claim is handled elsewhere (e.g. an agent) and the gift is excluded from the export.                           |
+| ~~Is_Gift_Aid_Eligible__c~~   | ~~Formula (Checkbox)~~ | ~~Admin-editable eligibility formula (default IsWon).~~ Replaced by the period link plus Gift_Aid_Exclusion__c.                 |
+| ~~Gift_Aid_Claimed__c~~       | ~~Checkbox~~           | ~~Populated when the GA claim is submitted to HMRC.~~ Rescinded; Gift_Aid_Claimed_Date__c covers it.                            |
  
-| Field | Data Type | Notes / Automation |
-| --- | --- | --- |
-| Contact / Donor | Lookup | Standard field. |
-| Close Date / Donation Date | Date | Standard field. |
-| Amount | Currency | Standard field. |
-| GA Eligible Amount | Currency | Portion of the donation eligible for GA. |
-| Gift Aid Declared | Checkbox | Donor has specified that GA can be claimed. |
-| Is GA Eligible | Formula (Checkbox) | Checks Name & Address fields; customisable by admins (e.g. restrict by Record Type). |
-| Gift Aid Claimed | Checkbox | Populated when the GA claim is submitted to HMRC. |
-| Gift Aid Claimed Date | Date | Populated when the GA claim is submitted to HMRC. |
-| GA Claimed By | Text | If non-null, the GA claim is handled elsewhere and the donation is excluded from the claim report. |
- 
+### GiftAidCoveragePeriod__c
+{...}
+
+### GiftAidClaim__c
+{...}
+
 ## Automation
  
 | Flow Type | Object | Criteria / Inputs | Actions |
