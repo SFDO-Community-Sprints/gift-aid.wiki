@@ -45,8 +45,9 @@ When a donation or recurring donation is saved with Gift Aid ticked, or a suppor
 Auxiliary reports helps data cleaning and prompting for broadcasting Gift Aid Drive, such as "Eligible but not declared", or "Declared but not eligible". Staff can use these reports to mass email Donors asking/confirming eligibility for the former and closing Gift Aid Declarations for the latter.
  
 # Data Model 
-[Schema (ERD) and Process Flow by Claude](https://github.com/SFDO-Community-Sprints/gift-aid/issues/29#issuecomment-6290091996)  
-[Editable Schema (ERD) in dbdiagram.io](https://dbdiagram.io/d/Gift-Aid-Schema-6aec4ae2f1d298b57374b3d5)
+* [Original Gift_Aid_Data_Model_Process_Flow.html by Abdullah](https://github.com/SFDO-Community-Sprints/gift-aid/issues/29#issuecomment-6290091996)  
+* [Updated Gift_Aid_Data_Model_Process_Flow.html - Amsterdam Sprint](https://github.com/user-attachments/files/34440766/Gift_Aid_Data_Model_Process_Flow.html)
+* [2026-05-11 Editable Schema (ERD) in dbdiagram.io](https://dbdiagram.io/d/Gift-Aid-Schema-6aec4ae2f1d298b57374b3d5)
 
 # Process Flow
  
