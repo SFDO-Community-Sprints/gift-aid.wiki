@@ -50,7 +50,7 @@ Auxiliary reports helps data cleaning and prompting for broadcasting Gift Aid Dr
 * [2026-05-11 Editable Schema (ERD) in dbdiagram.io](https://dbdiagram.io/d/Gift-Aid-Schema-6aec4ae2f1d298b57374b3d5)
 
 # Process Flow
- 
+_{...needs updating...}_
 ## 1. A declaration is captured
  
 A Gift Aid Declaration record is created against the donor (Contact) from any of three sources:
@@ -104,22 +104,96 @@ The report is exported as a CSV in the column layout HMRC expects and uploaded t
  
 After submission, the exported rows are updated (import or bulk update) to set **Gift Aid Claimed** = TRUE and **Gift Aid Claimed Date**, so they drop out of the next claim run. Charities using an agent set **GA Claimed By** instead, which excludes the donation from the package's own claim process.
  
-## Summary
- 
+## Process Modelling
+
+### Process Flow Diagram
+_{...needs further updating...}_     
 ```mermaid
 flowchart TD
-    A[Donation with GA ticked] --> D[Declaration Creation subflow]
+    A[Donation with GA ticked] --> D[Coverage Period subflow]
     B[Recurring Donation with GA ticked] --> D
     C[Public web form] --> D
-    D -->|active declaration exists| E[*Update Last Declaration Date*]
-    D -->|none active| F[Create Gift Aid Declaration<br/>Start = 4 tax years back]
-    F --> G[Contact roll-ups:<br/>GA Start / End / Status]
-    H[Opportunity<br/>Is GA Eligible?] --> I[Claim report<br/>Close Date in period<br/>and within declaration window]
-    G --> I
-    I --> J[CSV to HMRC Gateway]
-    J --> K[Stamp Claimed + Claimed Date]
+    D -->|active period exists| E[Update Last Confirmation Date<br/>on Contact]
+    D -->|none active| F[Create Coverage Period<br/>Start = 6 April, 4 tax years back]
+    M[Manual entry by staff] --> F
+    E --> L[Link Opportunities whose Close Date<br/>falls in a Coverage Period]
+    F --> L
+    H[Opportunity saved<br/>isGiftAidEligible set] --> L
+    L --> K[Create Gift Aid Claim<br/>Auto Link Donations ticked]
+    K --> N[Batch links claimable Opportunities<br/>and calculates totals]
+    N --> J[Export HMRC schedule CSV<br/>and submit on Gateway]
+    J --> S[Record Submitted On and HMRC reference]
+    S --> T[Stamp Gift Aid Claimed Date<br/>on linked Opportunities]
+    X[Donor no longer eligible] --> Y[Set End Date and End Reason<br/>on Coverage Period]
+    Y --> Z[Unlink Opportunities<br/>after the End Date]
 ```
 
+### BPMN
+<img width="1828" height="267" alt="bpmn" src="https://github.com/user-attachments/assets/ec8e63e4-6300-46c3-9ba9-1fd4ed8251b5" />    
+
+Made in: [BPMN Sketch Miner](https://www.bpmn-sketch-miner.ai/index.html#)    
+
+<details>
+<summary>Use this text to edit:</summary>
+/// Gift Aid end-to-end process    
+    
+/// Main path: donation with Gift Aid ticked, no active Coverage Period    
+Donor: (Gives donation with Gift Aid ticked)       
+//Before-save flow sets isGiftAidEligible       
+Salesforce: Save Opportunity with Gift Aid Declared   
+Run Coverage Period subflow    
+Active Coverage Period on Contact?     
+No    
+//Start Date: 6 April four tax years back (Custom Metadata rule)    
+Create Coverage Period with declared name and address    
+//Immediate (trigger) or Batch mode, set in Custom Metadata    
+Link Opportunities whose Close Date falls in a Coverage Period    
+Charity Staff: (timer End of claim period)    
+//Auto Link Donations ticked    
+Create Gift Aid Claim for the claim period    
+//Eligible, linked to a Coverage Period and not yet claimed    
+Salesforce: Link claimable Opportunities to the Claim    
+Calculate Line Count, Total and Expected Gift Aid    
+//Max 1,000 rows per HMRC schedule    
+Charity Staff: Export Claim as HMRC schedule CSV    
+Submit schedule on HMRC Gateway    
+HMRC: (Claim received)    
+Charity Staff: Record Submitted On and HMRC reference    
+Salesforce: Stamp Gift Aid Claimed Date on linked Opportunities    
+(Donations claimed)    
+    
+/// Donor already has an active Coverage Period    
+...         
+Active Coverage Period on Contact?    
+Yes    
+Salesforce: Update Last Confirmation Date on Contact    
+Link Opportunities whose Close Date falls in a Coverage Period    
+...        
+    
+/// Other sources    
+Donor: (Sets up Recurring Donation with Gift Aid ticked)    
+Salesforce: Save Recurring Donation with Gift Aid Declared    
+Run Coverage Period subflow    
+...        
+    
+Donor: (Submits Gift Aid web form)    
+Salesforce: Run Coverage Period subflow    
+...        
+    
+Charity Staff: (Donor declares by phone, email or paper)    
+Create Coverage Period manually    
+Salesforce: Link Opportunities whose Close Date falls in a Coverage Period    
+...        
+    
+/// Donor stops being eligible    
+Donor: (Notifies no longer a UK taxpayer)    
+Charity Staff: Set End Date and End Reason on Coverage Period    
+Salesforce: Unlink Opportunities after the End Date    
+(Coverage Period ended)    
+</details>    
+    
+***
+    
 # HMRC Open Questions
 <details>
 <summary>Is GAD still valid when RLS (Returned post with "not known at this address" or "gone away")</summary>
