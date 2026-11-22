@@ -408,18 +408,16 @@ Replaces the Gift Aid Declaration Object
 
 | Type                         | Name                             | Object               | Notes / Automation
 | ---                          | ---                              | ---                  | ---
-| Record-Triggered Flow        | {...}                            | Opportunity          | Gift Aid Declared = true AND GA Claimed By = null. Passes data to the Declaration Creation subflow.
-| Record-Triggered Flow        | {...}                            | Recurring Donation   | Gift Aid Declared = true AND GA Claimed By = null. Passes data to the Declaration Creation subflow.
-| Record-Triggered Flow        | {...}                            | Gift Aid Declaration | On create / update. Sets Is Active.
-| Apex Trigger Handler (TDTM)  | GiftAidClaim_TDTM                | Gift Aid Claim       | {...} e.g. after insert / update when AutoLinkDonations__c = true. Hands the claim Ids to GiftAidClaimBatchQueueable.
-| Queueable Apex               | GiftAidClaimBatchQueueable       | Gift Aid Claim       | Enqueued by the TDTM handler; starts GiftAidClaimPopulatorBatch outside the trigger context.
-| Batch Apex                   | GiftAidClaimPopulatorBatch       | Gift Aid Claim       | Links claimable Opportunities with Close Date in range to the claim and updates Line Count, Total Donations Amount, Expected Gift Aid, Earliest Gift Date. {...}
-| Apex Service                 | GiftAidClaimService              | Gift Aid Claim       | Claim-level logic used by the batch: totals, status. {...}
+| Record-Triggered Flow        | Opportunity_Gift_Aid_Trigger     | Opportunity          | Gift Aid Declared = true AND GA Claimed By = null. Passes data to the Declaration Creation subflow.
+| Record-Triggered Flow        | {...} - to be created.           | Recurring Donation   | Gift Aid Declared = true AND GA Claimed By = null. Passes data to the Declaration Creation subflow.
+| Record-Triggered Flow        | Gift_Aid_Claim_Period_BeforeSave | Gift Aid Declaration | On create/update, sets Start Date
+| Apex Trigger Handler (TDTM)  | GiftAidClaim_TDTM<br>GiftAidClaim_TDTMTest| Gift Aid Claim| After insert/update when AutoLinkDonations__c = true. Hands the claim Ids to GiftAidClaimBatchQueueable.
+| Queueable Apex               | GiftAidClaimBatchQueueable<BR>GiftAidClaimPopulatorBatchTest   |Gift Aid Claim        | Enqueued by the TDTM handler; starts GiftAidClaimPopulatorBatch outside the trigger context.
+| Batch Apex                   | GiftAidClaimPopulatorBatch<BR>GiftAidClaimPopulatorBatchTest|Gift Aid Claim|Links claimable Opportunities with Close Date in range to the claim and updates Line Count, Total Donations Amount, Expected Gift Aid, Earliest Gift Date. {...}
+| Apex Service                 | GiftAidClaimService<BR>GiftAidClaimPopulatorBatchTest| Gift Aid Claim| Claim-level logic used by the batch: totals, status. {...}
 | Apex Service                 | GiftAidOpportunityService        | Opportunity          | Opportunity-level logic used by the batch: eligibility, linking to Claim / Coverage Period. {...}
-| Scheduled Flow               | {...}                            | Gift Aid Declaration | Nightly. Recalculates Is Active as End Dates pass.
+| Scheduled Flow               | {...} ?                          | Gift Aid Declaration | Nightly. Recalculates Is Active as End Dates pass.
 | Auto-launched Flow (Subflow) | {...}                            | N/A                  | Called by the record-triggered flows and the public form. Creates a GA Declaration only if the Contact has no active declaration.
-| Apex Test                    | GiftAidClaim_TDTMTest            | Gift Aid Claim       | Covers the TDTM handler.
-| Apex Test                    | GiftAidClaimPopulatorBatchTest   | Gift Aid Claim       | Covers the batch, queueable and service classes.
 
 Subflow inputs: Declaration Date, ContactId, Source; optional Address, Declared Name, Source URL.
 
@@ -430,7 +428,9 @@ Subflow inputs: Declaration Date, ContactId, Source; optional Address, Declared 
 | Screen Flow     | {...}                           | Experience Cloud | Public declaration form. Passes data to the Declaration Creation subflow.
 | Apex Controller | GiftAidFieldSetController       | {...}            | Serves field-set metadata to the Gift Aid LWC. {...}
 | Apex Test       | GiftAidFieldSetControllerTest   | {...}            | Covers the controller.
-| LWC             | giftAidCard                     | {...}            | {...}
+| LWC             | giftAidCard                     | Contact          | Shows number of Active/Ended Gift Aid Periods
+| LWC             | LinkDonationsAction             | Gift Aid Claim   | Called from Quick Action to link Opps to a Gift Aid Claim
+| Page Layout     | Gift Aid Claim Layout           | Gift Aid Claim   | Gift Aid Claim Record Detail Page Layout
  
 ## Reports & Dashboard
  
