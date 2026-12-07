@@ -282,6 +282,7 @@ The package is delivered as an **unlocked package (2GP)** so it can be upgraded 
 4. Add the Gift Aid fields to the Opportunity page layout (Gift Aid Declared, GA Eligible Amount, Is GA Eligible, Gift Aid Claimed, Claimed Date, Claimed By).
 5. Review the **Is GA Eligible** and **Gift Aid Status** formulas and adjust them to your organisation's rules.
 6. (Optional) Publish the Gift Aid Declaration form on your Experience Cloud site.
+7. Register the package's NPSP trigger handler. An unlocked package cannot create records on install. Check **Setup → NPSP Settings → System Tools → Trigger Handlers** for a `GiftAidClaim_TDTM` row. If it is missing, run `scripts/apex/registerTriggerHandlers.apex` from Execute Anonymous, import `scripts/data/npsp__Trigger_Handler__c.csv` with Salesforce Inspector, or add the row by hand: class `GiftAidClaim_TDTM`, object `GiftAidClaim__c`, After Insert and After Update, Active and User Managed ticked, **Asynchronous unticked**. 
 
 # Dependencies (List of Components)
  
