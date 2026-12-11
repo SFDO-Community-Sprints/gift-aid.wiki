@@ -110,7 +110,7 @@ On the Opportunity:
  
 When the charity is ready to claim (typically each quarter), staff create a **Gift Aid Claim** with Claim Start Date and Claim End Date. Two ways to link the donations:
  
-- Tick **Auto Link Donations** before saving. The TDTM handler GiftAidClaim\_TDTM hands the Claim to a queueable, which runs the batch GiftAidClaimPopulatorBatch. The batch runs again when the dates change or the box is ticked later. This needs the NPSP Trigger Handler record registered with **Asynchronous unticked** (see Post-Installation Steps).
+- Tick **Auto Link Donations** before saving. The TDTM handler GiftAidClaim\_TDTM starts the batch GiftAidClaimPopulatorBatch. The batch runs again when the dates change or the box is ticked later. This needs the NPSP Trigger Handler record registered with **Asynchronous unticked** (see the README [Post-Installation Steps](https://github.com/SFDO-Community-Sprints/gift-aid#post-installation-steps)).
 - Leave it unticked and press the **Link Donations** quick action on the record once the dates are checked. Same batch, on demand. Use this when you do not want the system updating thousands of Opportunities unexpectedly.
  
 The batch links every Opportunity where:
@@ -336,16 +336,7 @@ The package is delivered as an **unlocked package (2GP)** so it can be upgraded 
  
 ### Post-Installation Steps
  
-1. Assign the **Gift Aid Management** permission set to users who manage declarations and claims. (The **Gift Aid Package Access** permission set is being consolidated into it, see #36.)
-2. Register the package's NPSP trigger handler. An unlocked package cannot create records on install. Check **Setup → NPSP Settings → System Tools → Trigger Handlers** for a `GiftAidClaim_TDTM` row. If it is missing, run `scripts/apex/registerTriggerHandlers.apex` from Execute Anonymous (safe to re-run), import `scripts/data/npsp__Trigger_Handler__c.csv` with Salesforce Inspector, or add the row by hand: class `GiftAidClaim_TDTM`, object `GiftAidClaim__c`, After Insert and After Update, Active and User Managed ticked, **Asynchronous unticked**. Without it, **Auto Link Donations** does nothing; the **Link Donations** quick action still works.
-3. Add the **Contact Gift Aid Summary** component (giftAidCard) to the Contact record page, or use the packaged **Contact\_Record\_Page** FlexiPage. The card reads the field set **Gift Aid Section Fields**; edit the field set to change what it shows.
-4. Add the **Gift Aid Coverage Periods** related list to the Contact page.
-5. Add the Gift Aid fields to the Opportunity page (Gift Aid Declared, Is Gift Aid Eligible, Gift Aid Coverage Period, Gift Aid Claim, Gift Aid Claimed Amount), or use the packaged **Opportunity\_Record\_Page** FlexiPage.
-6. Add the **Gift Aid Claims** tab to your app.
-7. Review the entry conditions of the flow **Opportunity\_BeforeSave\_Gift\_Aid\_Eligibilty** (donation Record Type, Payment Method) and the **Gift Aid Status** formula on Contact, and adjust them to your organisation's rules.
-8. Review the Custom Metadata record **GACP\_Custom\_Settings.Start\_Date** (Tax Years / Rolling 4 Years).
-9. Build the reports you need from the two packaged report types (see Reports & Dashboard).
-10. (Optional) Publish the **Gift Aid Declaration Form** screen flow on your Experience Cloud site. See the README (#21).
+The post-installation checklist is versioned with the package, so it lives in the repository README: [Post-Installation Steps](https://github.com/SFDO-Community-Sprints/gift-aid#post-installation-steps). It covers the permission set, registering the NPSP trigger handler, page setup, the Gift Aid Claims tab, the eligibility rules to review and the reports.
  
 ## Dependencies (List of Components)
  
@@ -469,8 +460,8 @@ Replaces the Gift Aid Declaration object.
 | Screen Flow | Gift\_Aid\_Declaration\_Form | Contact | Public declaration form. Finds or creates the Contact, then calls the Coverage Period subflow. Screens: Gift Aid Declaration, Security Warning, Success. |
 | Apex Trigger | TDTM\_GiftAidClaimTrigger | Gift Aid Claim | NPSP TDTM dispatcher trigger. Needs the npsp\_\_Trigger\_Handler\_\_c record for GiftAidClaim\_TDTM, Asynchronous unticked (with it ticked, NPSP passes old values equal to new, so date changes never re-link). |
 | Apex TDTM Handler | GiftAidClaim\_TDTM, GiftAidClaim\_TDTMTest | Gift Aid Claim | After insert and update. Calls GiftAidClaimService. |
-| Apex Service | GiftAidClaimService | Gift Aid Claim | When AutoLinkDonations\_\_c = TRUE and ClaimStartDate\_\_c is set, and on update when the dates change or the box is ticked later, enqueues GiftAidClaimBatchQueueable. |
-| Queueable Apex | GiftAidClaimBatchQueueable | Gift Aid Claim | Starts GiftAidClaimPopulatorBatch outside the trigger context, one batch per Claim. |
+| Apex Service | GiftAidClaimService | Gift Aid Claim | When AutoLinkDonations\_\_c = TRUE and ClaimStartDate\_\_c is set, and on update when the dates change or the box is ticked later, starts GiftAidClaimPopulatorBatch. Uses GiftAidClaimBatchQueueable only when the Claim is saved inside a batch or future job. |
+| Queueable Apex | GiftAidClaimBatchQueueable | Gift Aid Claim | Fallback for batch or future contexts, where a batch cannot be started directly. Starts GiftAidClaimPopulatorBatch one Claim at a time and chains the rest. |
 | Batch Apex | GiftAidClaimPopulatorBatch, GiftAidClaimPopulatorBatchTest | Gift Aid Claim | Links Opportunities to the Claim: isGiftAidEligible\_\_c = TRUE, GiftAidCoveragePeriod\_\_c set, Contact has Mailing Street and Postal Code, GiftAidClaim\_\_c blank, Close Date in the Claim's range. Only adds links; never unlinks (#54). Does not calculate totals (#52). |
 | Apex Service | GiftAidOpportunityService | Opportunity | Builds the batch query, filters valid addresses, matches Close Dates to Claims. Exposes executeBatchForClaim for the Link Donations quick action. |
 | Apex Controller | GiftAidFieldSetController, GiftAidFieldSetControllerTest | Contact | Serves the Gift Aid Section Fields field set to the giftAidCard LWC. |
