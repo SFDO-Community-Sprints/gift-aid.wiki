@@ -53,9 +53,11 @@ Auxiliary reports help data cleaning and Gift Aid drives, such as "Eligible but 
  
 ## Data Model
  
-- {YYYY-MM-DD} [Original Gift\_Aid\_Data\_Model\_Process\_Flow.html by Abdullah](https://github.com/SFDO-Community-Sprints/gift-aid/issues/29#issuecomment-6290091996)
-- {YYYY-MM-DD} [Updated Gift\_Aid\_Data\_Model\_Process\_Flow.html - Amsterdam Sprint](https://github.com/user-attachments/files/34440766/Gift_Aid_Data_Model_Process_Flow.html)
-- [2026-05-11 Editable Schema (ERD) in dbdiagram.io](https://dbdiagram.io/d/Gift-Aid-Schema-6aec4ae2f1d298b57374b3d5)
+- 2026-10-20 [Original Data Model by Abdullah](https://github.com/SFDO-Community-Sprints/gift-aid/issues/29#issuecomment-6290091996)
+- 2026-11-05 [Updated and downloadable version](https://github.com/user-attachments/files/34440766/Gift_Aid_Data_Model_Process_Flow.html)
+- 2026-05-11 [Editable Schema (ERD) in dbdiagram.io](https://dbdiagram.io/d/Gift-Aid-Schema-6aec4ae2f1d298b57374b3d5)
+
+<img width="1308" height="1321" alt="Screenshot 2026-12-11 at 14 11 40" src="https://github.com/user-attachments/assets/ae7c14e0-2e6c-4243-b9d1-657335bdc43b" />
  
 ## Process Flow
  
@@ -162,8 +164,13 @@ flowchart TD
  
 ### BPMN
  
-The existing BPMN image stays (made in [BPMN Sketch Miner](https://www.bpmn-sketch-miner.ai/index.html#)). Regenerate it from this text:
- 
+<img width="2106" height="1063" alt="Screenshot 2026-12-11 at 14 16 30" src="https://github.com/user-attachments/assets/b48f8848-c8d0-40e5-887a-523250c48b4c"/>
+
+BPMN image from [BPMN Sketch Miner](https://www.bpmn-sketch-miner.ai/index.html#EYBwNgdgXAbgjAKALRIQegwAgOIEsBmALpgIK4AmmAphOUoQPZI2UgBODAxlQM48KZ0WALIBDXBEwhRhABZRM5BhBm5lmAO645OAsTKVCuTgGsq5ADSYIDTKM5GYVTAGEGTtqIDmzgApU2NXIEABFlBjYFAAo8Jx5FZVV1LR08IlIKTCNTcwBKIQAhKnwIqiQeUSdMfDAGDUweKkJ43B40wgMAUTBcL1xgMCoEAGVRQZ4Stm4FUaqAeRAQCMIAVwhtAE9NbVlddINMEKpOMFE2cwQAJTXXdwDvPwCghpXgGrqEEgdcKrcPB8w-kCDEo6jcEEI9kIAH4EAA5BhCYaQtjEEIyKgKEorNiYDZUM7xYD2ExWSEADzxBLY8QimA4YB6EC8mCiLhWPEYAFtMMImqJyDJRPSVoN8i5zhjbv8fICniDtjpyMdTudKALyOc+EJLscInRCIEvD41dVavUwXdPLKgUEEAAZCQmTALJaotbaXC8TSyBiNVy1f3owjOfBjMAtSTCv73G3y4IuWRnTaYZGifD4aJGLkBTCdWiYBj4TAncQ8kDx-IYEgrRiYR0QZ1hFRGZTxbJmSyF3ENpuJVsQeIARxWxmdULUEAQEoJIb2+kyLlOuB5kyysmcpZXUnjQm6vX6gysTM7WVs0atANtCtEBZsxHxxC3OeCo3Gk2m9adJeXXNEA2cV1lg9IxvTrORnCXMshDESk4AsAAGJD6TqeIK1xAAJYRLhcBpOA3chRSGRNk0ILY0wzBROnJN1iCg7dRHiLCcLwgiiNcYYADURleLltFY8x2PUZjcOwDENFEDYEBE6J6J5c5uB+PJpyTQIyNTSFKMwXVOH1DSZA5Kxhl47QQ0oOYowLET6WKAIaG4BAombJJBx-MtlMEDA0EOcJcTGSVyC2JN4lvOxvl+S842BYIADo4s+cLIMix5osLSRwUhBxYQATV4IRfFOCAIHMBQVhAQU53tRi6OUfBcDYP8B0OKVLQhKEHW-ID3XWUD4g0X1-SXP1nGDUNw0jOxpVjFK7TimKBCEby5gg3EeAYHFuH4ZsImiYzgD45p5wySgNCoYBqgiLl8jfXgP0xbSbhja0ZoVHhXneDQEDmhaSLU8jNMzVlttxZVSy1TBgC2EBfWKqwqD-XAwG7KRRHQ8VJTnJ6r3jTA-wgFZwykm6JgiT9exdRZgJ6r0+oGyDAxGqUw0ZCaLxlF7YvizysGBhpGBAIkqAkFkqB6PoANCXzogRIw6u9GxMFqZlc2FABVABpLJRBoySAnFVSUwowHhiaPMC1GuwC3zShdUY9RLXZuVopGMZbtJ+7VYgE8KdokCabsIhcwgs3KFGxysai54WA8xbSHITVeHiLxlGcUQJKk37DYB6JfD9YhzlWNhiq7DUtXic4uTuSh8A4HkMqha7XZJqZ7pN-R47LnAU9IdPmpDBBrbCxwksd69yD6nYbLtyRsG7kh0-D5Knaj2g8iAA)
+
+<details>
+<summary>*Use this text to edit:</summary>
+
 ```text
 /// Gift Aid end-to-end process
  
@@ -220,6 +227,8 @@ Salesforce: Set Address Gone Away Date
 End active Coverage Periods with reason Gone Away
 (Coverage Period ended)
 ```
+
+</details>
  
 ## HMRC Open Questions
  
@@ -233,78 +242,91 @@ End active Coverage Periods with reason Gone Away
 - **Claiming on an ended declaration.** A donor might end their declaration due to change of address, or any other reason. Donations that happened under that declaration are still claimable. Similarly, an active declaration can become void, and only linked donations should become ineligible, not all. For these reasons, donations are linked to individual Coverage Periods.
  
 ## ADR - Architectural Decision Records
- 
-In the wiki each ADR sits inside a collapsible `<details>` block, with plain-text labels.
- 
-### ADR-001 — Store the declared Address on the Gift Aid Coverage Period
- 
+
+<details>
+<summary><b>ADR-001 — Store the declared Address on the Gift Aid Coverage Period</b></summary>
+
 Status: Accepted, Oct 2026
- 
+
 Context: HMRC requires the donor's name and address as they were when the declaration was made. The Contact only holds the current values, which change over time (name changes, house moves, address removed when post is returned). Reading them from the Contact at claim time means looking them up in NPSP address history when the current address is gone.
- 
+
 Options considered: read from the Contact at claim time; read from NPSP Address history; copy onto the Coverage Period.
- 
+
 Decision: The Gift Aid Coverage Period stores the declared Address Line 1, City and Postcode at the time of the declaration, copied from the source (donation, web form or manual entry). Declared Name is not stored yet (#26).
- 
+
 Consequences: The Coverage Period stays a valid audit record on its own, even if the Contact changes. The fields duplicate Contact data by design and are not kept in sync.
- 
+
 Related issues: #13, #26
- 
-### ADR-002 — Opportunity is the Gift Aid Donation record
- 
+
+</details>
+
+<details>
+<summary><b>ADR-002 — Opportunity is the Gift Aid Donation record</b></summary>
+
 Status: Accepted, Oct 2026
- 
+
 Context: Claimable donations could be tracked on a separate custom object, on a mirrored Opportunity with its own Record Type, or on the donation Opportunity itself.
- 
+
 Options considered: separate Gift Aid Donation object; mirrored Opportunity Record Type; fields on the Opportunity.
- 
+
 Decision: All Gift Aid fields live on the Opportunity. No separate record is created.
- 
+
 Consequences: No duplicated records or sync batches, and claims work with standard reports. The package is tied to the NPSP Opportunity model; other donation objects (Payments, NPC Gift Transactions) will need a separate, decoupled package (#40, #43).
- 
+
 Related issues: #16, #20, #40, #43
- 
-### ADR-003 — Link each Opportunity to the Coverage Period that covers its Close Date
- 
+
+</details>
+
+<details>
+<summary><b>ADR-003 — Link each Opportunity to the Coverage Period that covers its Close Date</b></summary>
+
 Status: Accepted, Oct 2026
- 
+
 Context: Coverage Periods have different Start and End Dates (ended periods, periods started later than four years back), and a Contact can have several ended periods and one active. Finding which donations fall inside those windows was manual work, and the donations then had to be added to the claim by hand.
- 
+
 Options considered: filter the claim on the Contact's Start/End roll-ups; a separate "Gift Aid Donation" object; a lookup on the Opportunity.
- 
-Decision: A lookup on the Opportunity (GiftAidCoveragePeriod\_\_c) points to the Coverage Period whose dates cover its Close Date. Only linked Opportunities can be claimed. Linking runs from record-triggered flows on the Coverage Period (create and update). A Custom Metadata switch for immediate / batch linking is planned, not built.
- 
+
+Decision: A lookup on the Opportunity (GiftAidCoveragePeriod__c) points to the Coverage Period whose dates cover its Close Date. Only linked Opportunities can be claimed. Linking runs from record-triggered flows on the Coverage Period (create and update). A Custom Metadata switch for immediate / batch linking is planned, not built.
+
 Consequences: Ended periods and gaps are handled automatically, and each claimed donation has an auditable link to its declaration. Creating a Coverage Period can update many Opportunities at once; the flows update in bulk, and a batch mode is still open for large orgs. Contact Start/End roll-ups are removed (ADR-004).
- 
+
 Related issues: #13, #15, #17, #20, #34
- 
-### ADR-004 — Deprecate the Contact roll-ups of Start/End Date
- 
+
+</details>
+
+<details>
+<summary><b>ADR-004 — Deprecate the Contact roll-ups of Start/End Date</b></summary>
+
 Status: Accepted, Oct 2026
- 
+
 Context: Filtering claims on the Contact's Gift Aid Start/End Date assumed one continuous window per donor. It fails when a donor has an ended period and a new one with a gap, and when a period started later than four years back.
- 
+
 Options considered: keep the roll-ups and handle gaps manually; keep the roll-ups and add exception reports; drop them.
- 
-Decision: Contact.Gift\_Aid\_Start\_Date\_\_c and Contact.Gift\_Aid\_End\_Date\_\_c are removed. The Contact keeps only counts (Number of Active / Ended Coverage Periods) and the Gift Aid Status formula. The Opportunity's Coverage Period lookup is the source of truth for claims.
- 
+
+Decision: Contact.Gift_Aid_Start_Date__c and Contact.Gift_Aid_End_Date__c are removed. The Contact keeps only counts (Number of Active / Ended Coverage Periods) and the Gift Aid Status formula. The Opportunity's Coverage Period lookup is the source of truth for claims.
+
 Consequences: Reports filter on the Opportunity lookup, not on Contact dates. Installers upgrading from 0.1.0.x lose the two Contact fields.
- 
+
 Related issues: #13, #20, #28
- 
-### ADR-005 — Gift Aid Claim is the parent of claimed Opportunities; no claimed date per Opportunity
- 
+
+</details>
+
+<details>
+<summary><b>ADR-005 — Gift Aid Claim is the parent of claimed Opportunities; no claimed date per Opportunity</b></summary>
+
 Status: Accepted, Oct 2026
- 
+
 Context: After a submission the exported Opportunities had to be stamped as claimed to avoid re-claiming. Some organisations export 6K–10K rows per quarter, so a report plus a mass update was slow and error-prone.
- 
+
 Options considered: report export plus a file-upload LWC to mass update the Claimed Date; a parent Claim record with a batch job that links the Opportunities.
- 
+
 Decision: A Gift Aid Claim record groups the donations of one HMRC submission. Opportunities link to it through a lookup set by a reusable batch (GiftAidClaimPopulatorBatch), called from a TDTM trigger when Auto Link Donations is ticked or from the Link Donations quick action. The claim date is read from the parent Claim; nothing is stamped on each Opportunity.
- 
+
 Consequences: Claims are auditable records with their own status, totals and HMRC reference. Donations claimed outside the package (agents, previous systems) need a way to be represented (#53). Date changes on a Claim after linking need handling (#54).
- 
+
 Related issues: #24, #30, #52, #53, #54
+
+</details>
  
 ## Installation Steps
  
