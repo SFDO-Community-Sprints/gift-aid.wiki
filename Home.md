@@ -95,7 +95,7 @@ Known gaps: a Contact with status *Cancelled* still gets a new period created (#
 - The Contact carries two roll-ups, **Number of Active** and **Number of Ended** Coverage Periods, and the formula **Gift Aid Status**: *Cancelled* (a Cancellation Date or Reason is set) / *Active* / *Former* / *Not Declared*. Admins can adapt the formula.
 - **On create** of a Coverage Period, flow Gift\_Aid\_Coverage\_Period\_AfterSave\_Create links the Contact's Opportunities whose Close Date falls between Start Date and End Date (or today when open-ended) by setting **Gift Aid Coverage Period** on each Opportunity.
 - **On update**, flow Gift\_Aid\_Coverage\_Period\_AfterSave\_Update unlinks Opportunities that no longer fall in the window or no longer belong to the Contact, and links those that now do.
-- **Address changes**: flow Gift\_Aid\_Manage\_Postal\_Address\_Changes runs when Mailing Street or Mailing Postal Code changes. If the address is blanked, it sets **Address Gone Away Date** and ends the active Coverage Periods with End Reason *Gone Away*. When an address arrives again, it clears the date and creates a new Coverage Period starting the day after the gone-away date. Storing the last known address as compound data is open (#38).
+- **Address changes**: flow Gift\_Aid\_Manage\_Postal\_Address\_Changes runs when Mailing Street or Mailing Postal Code changes. If the address is blanked, it sets **Address Gone Away Date** and ends the active Coverage Periods with End Reason *Gone Away*. When an address arrives again, it clears the date and creates a new Coverage Period starting the day after the gone-away date (ADR-006). Storing the last known address as compound data is open (#38).
 - Known gap: an Opportunity created after the Coverage Period exists is not linked automatically yet (#34).
  
 ### 4. Each donation is assessed for eligibility
@@ -232,8 +232,7 @@ End active Coverage Periods with reason Gone Away
  
 ## HMRC Open Questions
  
-- **Is a declaration still valid when RLS (returned post, "not known at this address" or "gone away")?** Only up to the point the address is unknown (Address Gone Away Date). Future donations are not claimable until a new address is received.
-- **Re-opening an ended Coverage Period after a wrong or gone-away address becomes available.** A Coverage Period ends as soon as the address changes to unknown. Once the new address is received the package creates a new Period starting the day after the gone-away date. Should the same ended period be reopened instead (only when ended due to address)? Should the subscriber have a configuration place to control this? What happens if the new address is a non-UK address?
+- **New address after a gone-away is a non-UK address.** The package creates a new Coverage Period starting the day after the gone-away date (ADR-006). What happens if the new address is outside the UK?
  
 ## HMRC FAQs
  
@@ -341,7 +340,7 @@ Decision: When the Contact's address is removed, flow Gift_Aid_Manage_Postal_Add
 
 Consequences: Linking reads only Coverage Period dates and needs no other check. A single period could cover the same donations, but the package keeps two periods on purpose for auditing: the ended period shows when the last known address applied and when it was lost, and the new period shows when the new address arrived. Donations before the gone-away date are claimed with the last known address. Donations in the gap wait until the new period exists. HMRC does not say whether gap donations qualify once the address is found again; sending the donor a written statement at the new address, with 30 days to cancel (Chapter 3.8.1), is the safe route.
 
-Related issues: #13, #27, #38, #57, #XX
+Related issues: #13, #27, #38, #57, #59
 
 </details>
  
