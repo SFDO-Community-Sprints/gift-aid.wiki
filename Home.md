@@ -327,6 +327,23 @@ Consequences: Claims are auditable records with their own status, totals and HMR
 Related issues: #24, #30, #52, #53, #54
 
 </details>
+
+<details>
+<summary><b>ADR-006 — A gone-away address ends the Coverage Period; the new period starts the day after</b></summary>
+
+Status: Accepted, Dec 2026
+
+Context: When post comes back "gone away", the charity no longer holds the donor's home address. HMRC says a change of address does not invalidate a declaration, but a declaration is invalid if the charity cannot get the donor's details (Chapter 3.9.2). Donations received before a declaration ends still qualify (Chapter 3.8.2). Donations made before the address was lost can be claimed with the last known address. Later donations cannot be claimed until a new address is known.
+
+Options considered: keep the period open and hold donations at claim time (linking would also have to read the Address Gone Away Date to find donations in the gap); end the period and reopen the same period when an address arrives; end the period and create a new period when an address arrives.
+
+Decision: When the Contact's address is removed, flow Gift_Aid_Manage_Postal_Address_Changes sets the Address Gone Away Date and ends the active Coverage Period on that date with End Reason Gone Away. When a new address arrives, the flow creates a new Coverage Period that starts the day after the gone-away date, so donations in the gap are covered. Claims use the Gift Aid Claimable Address: the current address, or the last known address when the current one is empty.
+
+Consequences: Linking reads only Coverage Period dates and needs no other check. A single period could cover the same donations, but the package keeps two periods on purpose for auditing: the ended period shows when the last known address applied and when it was lost, and the new period shows when the new address arrived. Donations before the gone-away date are claimed with the last known address. Donations in the gap wait until the new period exists. HMRC does not say whether gap donations qualify once the address is found again; sending the donor a written statement at the new address, with 30 days to cancel (Chapter 3.8.1), is the safe route.
+
+Related issues: #13, #27, #38, #57, #XX
+
+</details>
  
 ## Installation Steps
  
