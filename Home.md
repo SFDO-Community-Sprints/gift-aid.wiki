@@ -503,8 +503,7 @@ Post-install scripts (not packaged): `scripts/apex/registerTriggerHandlers.apex`
 | Report Type | Opps\_GiftAid\_Contact | Opportunity | Opportunities with Gift Aid Contact. Opportunities linked to the Contact's Gift Aid fields. |
 | Report Type | GA\_Claims\_with\_Gifts | Gift Aid Claim | GA Claims with Gifts. Claims with their linked Opportunities, for the HMRC export. |
 | Global Value Set | Reason | Gift Aid Coverage Period | End Reason values. Shared so other objects can reuse them. |
-| Permission Set | Gift\_Aid\_Management | All | Gift Aid Management. Object and field access for staff who manage declarations and claims. Apex class access to be added (#36). |
-| Permission Set | Gift\_Aid\_Package\_Access | All | Gift Aid Package Access. Same scope plus the Claims tab. To be consolidated into Gift\_Aid\_Management (#36). |
+| Permission Set | Gift\_Aid\_Management | All | Gift Aid Management. A single and simple permission set to allow access to Objects, fields, Gift Aid Claims tab and Apex classes for staff who manage declarations and claims. It can be expanded into multiple PS in future (eg. Manager, ability to delete GAD, etc) |
 | Unpackaged | Contact Layout, Opportunity Layout | Contact, Opportunity | Reference classic layouts in `unpackaged/`. Not installed with the package. |
 | Unpackaged | Gift\_Aid\_Declaration\_Form site, network, guest profile | Experience Cloud | Reference site configuration in `unpackaged/`. Not installed with the package (#21). |
  
