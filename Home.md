@@ -554,8 +554,24 @@ The package ships two report types. The reports are rebuilt per org until they a
 - Custom Metadata switch for immediate vs batch linking of Opportunities to Coverage Periods, for large orgs.
  
 ## How to contribute
+
+There are different ways to contribute, sign-up to next Sprint in the [Upcoming Events](https://sfdo-community-sprints.github.io/docs/sprints/) page and join the group. You can bring your ideas and insights into discussion or get hands-on and deliver any of the issues from the [Sprint Ready List](https://github.com/SFDO-Community-Sprints/gift-aid/issues/views/MDQ6VmlldzQxOTQz). We use labels to help identifying contribution skills (eg. Apex, Declarative, Documentation, etc)
+
+### How we organise issues
+
+Types:
+- **Features** are our top-level requirements, what other teams call epics. A Feature says what a charity must be able to do, for example "Link donations to a valid Coverage Period". Nobody works on a Feature directly: its sub-issues deliver it, and it closes when they are all closed.
+- **Tasks** are the pieces of work. To contribute, pick a Task in **To Do** on the project board, assign it to yourself and move it to **In Progress**.
+- **Bugs** are problems in something already delivered. Pick them up like Tasks.
+
+Status:
+- **Draft** holds issues whose requirement or design is not agreed yet. The label `help wanted` marks the ones that need input from outside the team, such as a Gift Aid expert or a charity.
+- **Backlog** holds agreed work we are not doing now, usually because it waits for another issue.
+- **In Review** means part of the issue is delivered and waits to be checked or finished. 
+
+- **Milestones** group the issues that go into the next package version or a big change.
  
-Install the package and test! Setup instructions for contributors are in the [README](https://github.com/SFDO-Community-Sprints/gift-aid#how-to-contribute).
+Although the project is still WIP (Work in Progress), you can install the initial version of the package and test! Setup instructions for contributors are in the [README](https://github.com/SFDO-Community-Sprints/gift-aid#how-to-contribute).
  
 For feedback, improvements, or anything else, raise an issue: <https://github.com/SFDO-Community-Sprints/gift-aid/issues>
  
