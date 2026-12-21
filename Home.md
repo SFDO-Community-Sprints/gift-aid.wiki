@@ -343,6 +343,11 @@ Consequences: Linking reads only Coverage Period dates and needs no other check.
 Related issues: #13, #27, #38, #57, #59
 
 </details>
+
+<details>
+<summary><b>ADR-007 — Stop mass updating Opps that cascade into custom NPSP and DLRS triggers generating backlog of items</b></summary>
+Mass updating Opportunities for every Gift Aid change (new declaration or date change, new/updated Gift Aid Claims, Claimed By or data migrations), forces to run all triggers in Opportunities such as NPSP, DLRS and custom triggers, where some of them will create scheduled items cluttering the system. To run this association at run time using with an LWC or junction object is data needs to be store permanently in the system (like Claimed Date).
+</details>
  
 ## Installation Steps
  
