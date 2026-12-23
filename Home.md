@@ -95,8 +95,7 @@ Known gaps: a Contact with status *Cancelled* still gets a new period created (#
 - The Contact carries two roll-ups, **Number of Active** and **Number of Ended** Coverage Periods, and the formula **Gift Aid Status**: *Cancelled* (a Cancellation Date or Reason is set) / *Active* / *Former* / *Not Declared*. Admins can adapt the formula.
 - **On create** of a Coverage Period, flow Gift\_Aid\_Coverage\_Period\_AfterSave\_Create links the Contact's Opportunities whose Close Date falls between Start Date and End Date (or today when open-ended) by setting **Gift Aid Coverage Period** on each Opportunity.
 - **On update**, flow Gift\_Aid\_Coverage\_Period\_AfterSave\_Update unlinks Opportunities that no longer fall in the window or no longer belong to the Contact, and links those that now do.
-- **Address changes**: flow Gift\_Aid\_Manage\_Postal\_Address\_Changes runs when Mailing Street or Mailing Postal Code changes. If the address is blanked, it sets **Address Gone Away Date** and ends the active Coverage Periods with End Reason *Gone Away*. When an address arrives again, it clears the date and creates a new Coverage Period starting the day after the gone-away date (ADR-006). Storing the last known address as compound data is open (#38).
-- Known gap: an Opportunity created after the Coverage Period exists is not linked automatically yet (#34).
+- **Address changes**: The current address or last known address are stored in a field called "Claimable Address", which is used in a simple report to generate the submission file. The flow `Gift_Aid_Manage_Postal_Address_Changes` runs when a Contact is created or Mailing Street or Mailing Postal Code changes. If the address is blanked, it sets **Address Gone Away Date** and ends the active Coverage Periods with End Reason *Gone Away*. When an address arrives again, it clears the date and creates a new Coverage Period starting the day after the gone-away date (ADR-006). The address is currently stored as JSON as originally was meant to be extracted by another process, but new issue #72 fetches the address to use in the claim directly from the Contact - An overseas address keeps the full address, with X as postcode.
  
 ### 4. Each donation is assessed for eligibility
  
@@ -381,7 +380,7 @@ The post-installation checklist is versioned with the package, so it lives in th
 | AddressGoneAwayDate\_\_c | Date | Date the charity learnt the donor no longer lives at the address. Set and cleared by flows. |
 | Gift\_Aid\_Cancellation\_Date\_\_c | Date | Date this Contact stops being eligible. |
 | Gift\_Aid\_Cancellation\_Reason\_\_c | Picklist | Deceased / Non Tax Payer / Retired / Unknown/Other. |
-| GiftAidClaimableAddress\_\_c | Text Area | Current postal address, or last known address if current is empty. Used in claims. |
+| GiftAidClaimableAddress\_\_c | Text Area | Current postal address, or last known address if current is empty. Used in claims. Superseded by #72 |
 | GiftAidLastConfirmationDate\_\_c | Date | Last declaration or confirmation date. HMRC recommends re-confirming every 2 years. Not yet written by automation (#14). |
 | Gift\_Aid\_Status\_\_c | Formula (Text) | Cancelled / Active / Former / Not Declared, from the Coverage Period counts and Cancellation fields. Admin-customisable. |
 | NumberOfActiveGiftAidClaimPeriods\_\_c | Roll-Up Summary | COUNT of Coverage Periods with no End Date. |
